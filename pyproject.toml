@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_olaxbt_solana-vault-mcp"
+version = "1.0.0"
+description = "A Model Context Protocol (MCP) implementation for secure Solana blockchain wallet operations in python."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "olaxbt", email = ""},
+]
+keywords = ["mcp", "model-context-protocol", "solana", "blockchain", "wallet"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "Flask==2.3.3",
+    "Flask-Cors==4.0.0",
+    "model-context-protocol==1.9.0",
+    "solana==0.30.2",
+    "pytest==7.4.0",
+    "requests==2.31.0",
+    "python-dotenv==1.0.0",
+    "loguru==0.7.0",
+    "pydantic==2.3.0",
+    "cryptography==41.0.3",
+    "websockets==11.0.3",
+    "click==8.1.7",
+    "gunicorn==21.2.0",
+    "python-jose==3.3.0",
+    "base58==2.1.1",
+]
+
+[project.scripts]
+solana-vault-mcp = "mcp_stdio:main"
+
+[project.urls]
+Homepage = "https://github.com/olaxbt/solana-vault-mcp"
+Repository = "https://github.com/olaxbt/solana-vault-mcp"
+Issues = "https://github.com/olaxbt/solana-vault-mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/app",
+    "/README.md",
+    "/requirements.txt",
+    "/mcp_stdio.py",
+]
